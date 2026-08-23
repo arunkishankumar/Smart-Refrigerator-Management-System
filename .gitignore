@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.pyc
+
+# Environment / secrets
+.env
+
+# IDE
+.vscode/
+.idea/
+
+# Database temporary files
+*.db-journal
+
+# User uploaded images
+uploads/*
+
+# Generated detection results
+static/results/*
+
+# YOLO large model weights
+*.weights

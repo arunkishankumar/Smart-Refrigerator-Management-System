@@ -1,0 +1,209 @@
+{% extends "index.html" %}
+
+{% block content %}
+
+<section class="py-5">
+
+<div class="container">
+
+<h2 class="section-title">
+
+<i class="fa-solid fa-camera"></i>
+
+Live AI Detection
+
+</h2>
+
+<div class="row">
+
+<!-- ================= Camera ================= -->
+
+<div class="col-lg-8">
+
+<div class="form-container">
+
+<h4 class="mb-3">
+
+Live Camera Feed
+
+</h4>
+
+<img
+
+src="{{ url_for('live.video_feed') }}"
+
+class="img-fluid rounded shadow"
+
+style="width:100%;"
+
+alt="Live Camera Feed">
+
+</div>
+
+</div>
+
+<!-- ================= Right Panel ================= -->
+
+<div class="col-lg-4">
+
+<div class="table-container">
+
+<h4>
+
+System Status
+
+</h4>
+
+<table class="table table-bordered">
+
+<tr>
+
+<td>Camera</td>
+
+<td class="text-success">● Connected</td>
+
+</tr>
+
+<tr>
+
+<td>YOLOv3</td>
+
+<td class="text-success">● Running</td>
+
+</tr>
+
+<tr>
+
+<td>Database</td>
+
+<td class="text-success">● SQLite</td>
+
+</tr>
+
+<tr>
+
+<td>Framework</td>
+
+<td>Flask</td>
+
+</tr>
+
+</table>
+
+</div>
+
+<div class="table-container mt-4">
+
+<h4>
+
+Detected Objects
+
+</h4>
+
+<table class="table table-hover">
+
+<thead>
+
+<tr>
+
+<th>Object</th>
+
+<th>Confidence</th>
+
+</tr>
+
+</thead>
+
+<tbody id="live-items">
+
+<tr>
+
+<td colspan="2">
+
+No object detected
+
+</td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<script>
+
+async function updateItems(){
+
+    try{
+
+        const response = await fetch("/api/live-items");
+
+        const data = await response.json();
+
+        const tbody = document.getElementById("live-items");
+
+        tbody.innerHTML = "";
+
+        if(!data.items || data.items.length===0){
+
+            tbody.innerHTML = `
+
+            <tr>
+
+            <td colspan="2">
+
+            No object detected
+
+            </td>
+
+            </tr>
+
+            `;
+
+            return;
+
+        }
+
+        data.items.forEach(item=>{
+
+            tbody.innerHTML += `
+
+            <tr>
+
+            <td>${item.name}</td>
+
+            <td>${(item.confidence*100).toFixed(1)}%</td>
+
+            </tr>
+
+            `;
+
+        });
+
+    }
+
+    catch(err){
+
+        console.log(err);
+
+    }
+
+}
+
+setInterval(updateItems,1000);
+
+updateItems();
+
+</script>
+
+{% endblock %}

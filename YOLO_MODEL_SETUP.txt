@@ -1,0 +1,13 @@
+Place YOLO files in the same folder as app.py:
+
+Option A (recommended for paper):
+- yolov3-tiny.weights
+- yolov3-tiny.cfg
+- coco.names
+
+Option B:
+- yolov3.weights
+- yolov3.cfg
+- coco.names
+
+The app will use Tiny-YOLOv3 automatically if those files exist.

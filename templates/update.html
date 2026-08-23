@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+
+{% block title %}
+Add Item
+{% endblock %}
+
+{% block content %}
+
+<section class="py-5">
+
+<div class="container">
+
+<h2 class="section-title">
+
+<i class="fa-solid fa-plus-circle"></i>
+
+Add Item to Refrigerator
+
+</h2>
+
+<div class="form-container">
+
+<form method="POST">
+
+{{ form.hidden_tag() }}
+
+<div class="mb-4">
+
+<label class="form-label">
+
+Product
+
+</label>
+
+{{ form.productname(class="form-select") }}
+
+</div>
+
+<div class="mb-4">
+
+<label class="form-label">
+
+Shelf Location
+
+</label>
+
+{{ form.location(class="form-select") }}
+
+</div>
+
+<div class="mb-4">
+
+<label class="form-label">
+
+Quantity
+
+</label>
+
+{{ form.quantity(class="form-control", placeholder="Enter Quantity") }}
+
+</div>
+
+<div class="d-grid">
+
+<button type="submit" class="btn btn-success btn-lg">
+
+<i class="fa-solid fa-plus"></i>
+
+Add Item
+
+</button>
+
+</div>
+
+</form>
+
+{% if message %}
+
+<div class="alert alert-success mt-4">
+
+{{ message }}
+
+</div>
+
+{% endif %}
+
+</div>
+
+</div>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,627 @@
+{% extends "base.html" %}
+
+{% block title %}
+Dashboard
+{% endblock %}
+
+{% block content %}
+ 
+<!-- ================= HERO ================= -->
+
+<section class="hero">
+
+    <div class="hero-left">
+
+        <span class="badge">
+
+            AI Powered
+
+        </span>
+
+        <h1>
+
+            Smart Refrigerator
+            <br>
+            Management System
+
+        </h1>
+
+        <p>
+
+            Intelligent refrigerator inventory management using
+            <strong>YOLOv3</strong>,
+            <strong>OpenCV</strong>,
+            <strong>Flask</strong>,
+            <strong>SQLite</strong>
+            and
+            <strong>Raspberry Pi</strong>.
+
+        </p>
+
+        <div class="tech">
+
+            <span>Python</span>
+
+            <span>Flask</span>
+
+            <span>OpenCV</span>
+
+            <span>YOLOv3</span>
+
+            <span>SQLite</span>
+
+            <span>Raspberry Pi</span>
+
+        </div>
+
+    </div>
+
+    <div class="hero-right">
+
+        <div class="status-card">
+
+            <h3>
+
+                System Status
+
+            </h3>
+
+            <div class="status">
+
+                <span class="green"></span>
+
+                Flask Server Running
+
+            </div>
+
+            <div class="status">
+
+                <span class="green"></span>
+
+                SQLite Connected
+
+            </div>
+
+            <div class="status">
+
+                <span class="green"></span>
+
+                YOLOv3 Loaded
+
+            </div>
+
+            <div class="status">
+
+                <span class="green"></span>
+
+                Camera Ready
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= LIVE DASHBOARD ================= -->
+
+<section>
+
+<div class="section-title">
+
+<h2>Live Dashboard</h2>
+
+<p>Real Time Refrigerator Monitoring</p>
+
+</div>
+
+<div class="stats">
+
+<div class="card">
+
+<i class="fa-solid fa-calendar-days"></i>
+
+<h2>{{ current_date }}</h2>
+
+<p>Today's Date</p>
+
+</div>
+
+<div class="card">
+
+<i class="fa-solid fa-clock"></i>
+
+<h2 id="live-time">{{ current_time }}</h2>
+
+<p>Current Time</p>
+
+</div>
+
+<div class="card">
+
+<i class="fa-solid fa-user"></i>
+
+<h2>{{ user }}</h2>
+
+<p>Logged In User</p>
+
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<div class="section-title">
+
+<h2>Inventory Overview</h2>
+
+<p>Current Refrigerator Status</p>
+
+</div>
+
+<div class="feature-grid">
+
+<div class="feature-card">
+
+<i class="fa-solid fa-boxes-stacked"></i>
+
+<h3>Total Inventory</h3>
+
+<h1 id="inventory-count">{{ inventory_items }}</h1>
+
+</div>
+
+<div class="feature-card">
+
+<i class="fa-solid fa-cart-shopping"></i>
+
+<h3>Shopping Items</h3>
+
+<h1 id="shopping-count">{{ shopping_items }}</h1>
+
+</div>
+
+<div class="feature-card">
+
+<i class="fa-solid fa-triangle-exclamation"></i>
+
+<h3>Expiring Soon</h3>
+
+<h1 id="expiring-count">{{ expiring }}</h1>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ================= SYSTEM HEALTH ================= -->
+
+<section class="system-health">
+
+    <div class="section-title">
+        <h2>System Health</h2>
+        <p>Real-Time Smart Refrigerator Monitoring</p>
+    </div>
+
+    <div class="stats">
+
+        <div class="card">
+            <i class="fa-solid fa-robot"></i>
+            <h2>{{ ai_status }}</h2>
+            <p>AI Model</p>
+        </div>
+
+        <div class="card">
+            <i class="fa-solid fa-camera"></i>
+            <h2>{{ camera_status }}</h2>
+            <p>Camera</p>
+        </div>
+
+        <div class="card">
+            <i class="fa-solid fa-database"></i>
+            <h2>{{ database_status }}</h2>
+            <p>Database</p>
+        </div>
+
+        <div class="card">
+            <i class="fa-solid fa-server"></i>
+            <h2>{{ server_status }}</h2>
+            <p>Flask Server</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= AI DETECTION ================= -->
+
+<section class="ai-panel">
+
+    <div class="section-title">
+        <h2>AI Detection Monitor</h2>
+        <p>Latest Computer Vision Detection</p>
+    </div>
+
+    <div class="stats">
+
+        <div class="card">
+
+            <i class="fa-solid fa-eye"></i>
+
+            <h2 id="last-detected">{{ last_detected }}</h2>
+
+            <p>Last Detected Object</p>
+
+        </div>
+
+        <div class="card">
+
+            <i class="fa-solid fa-brain"></i>
+
+            <h2>YOLOv3</h2>
+
+            <p>Detection Model</p>
+
+        </div>
+
+        <div class="card">
+
+            <i class="fa-solid fa-bullseye"></i>
+
+            <h2>0.60</h2>
+
+            <p>Confidence Threshold</p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= STATS ================= -->
+
+<section class="stats">
+
+    <div class="card">
+        <i class="fa-solid fa-box"></i>
+        <h2>{{ total_products }}</h2>
+        <p>Total Products</p>
+    </div>
+
+    <div class="card">
+        <i class="fa-solid fa-layer-group"></i>
+        <h2>{{ total_categories }}</h2>
+        <p>Categories</p>
+    </div>
+
+    <div class="card">
+        <i class="fa-solid fa-table-cells"></i>
+        <h2>{{ total_shelves }}</h2>
+        <p>Shelves</p>
+    </div>
+
+    <div class="card">
+        <i class="fa-solid fa-box-open"></i>
+    
+        <p>Inventory Items</p>
+    </div>
+
+    <div class="card">
+        <i class="fa-solid fa-cart-shopping"></i>
+       
+        <p>Shopping List</p>
+    </div>
+
+    <div class="card">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+        
+        <p>Expiring Soon</p>
+    </div>
+
+</section>
+<!-- ================= SYSTEM STATUS ================= -->
+
+<section>
+
+    <div class="section-title">
+        <h2>System Status</h2>
+        <p>Current Smart Refrigerator Health Monitoring</p>
+    </div>
+
+    <div class="status-grid">
+
+        <div class="status-box">
+            <h3>🤖 AI Model</h3>
+            <span>YOLOv3 Loaded</span>
+        </div>
+
+        <div class="status-box">
+            <h3>💾 Database</h3>
+            <span>SQLite Connected</span>
+        </div>
+
+        <div class="status-box">
+            <h3>📷 Camera</h3>
+            <span>Ready</span>
+        </div>
+
+        <div class="status-box">
+            <h3>🌐 Server</h3>
+            <span>Flask Running</span>
+        </div>
+
+    </div>
+
+</section>
+<!-- ================= QUICK ACTIONS ================= -->
+
+<section class="quick-actions">
+
+    <div class="section-title">
+        <h2>Quick Actions</h2>
+        <p>Access all refrigerator management features from one place.</p>
+    </div>
+
+    <div class="action-grid">
+
+        <a href="{{ url_for('inventory.view_content') }}" class="action-card">
+            <i class="fa-solid fa-box-open"></i>
+            <h3>Inventory</h3>
+            <p>View all products stored inside the refrigerator.</p>
+        </a>
+
+        <a href="{{ url_for('inventory.update') }}" class="action-card">
+            <i class="fa-solid fa-circle-plus"></i>
+            <h3>Add Items</h3>
+            <p>Add new food items to the refrigerator inventory.</p>
+        </a>
+        <h2>AI Detection Workflow</h2>
+        <p>How the Smart Refrigerator processes food items.</p>
+    </div>
+
+    <div class="workflow-container">
+
+        <div class="workflow-card">
+            <i class="fa-solid fa-image"></i>
+            <h3>1. Upload Image</h3>
+            <p>User uploads a refrigerator image or uses the live camera.</p>
+        </div>
+
+        <div class="workflow-arrow">
+            <i class="fa-solid fa-arrow-right"></i>
+        </div>
+
+        <div class="workflow-card">
+            <i class="fa-solid fa-brain"></i>
+            <h3>2. YOLOv3 Detection</h3>
+            <p>OpenCV + YOLOv3 identifies visible food items.</p>
+        </div>
+
+        <div class="workflow-arrow">
+            <i class="fa-solid fa-arrow-right"></i>
+        </div>
+
+        <div class="workflow-card">
+            <i class="fa-solid fa-database"></i>
+            <h3>3. Inventory Update</h3>
+            <p>Detected products are mapped to the SQLite inventory.</p>
+        </div>
+
+        <div class="workflow-arrow">
+            <i class="fa-solid fa-arrow-right"></i>
+        </div>
+
+        <div class="workflow-card">
+            <i class="fa-solid fa-cart-shopping"></i>
+            <h3>4. Smart Recommendation</h3>
+            <p>Shopping list and inventory information are updated.</p>
+        </div>
+
+    </div>
+
+</section>
+<!-- =======================================================
+                    FEATURES SECTION
+======================================================== -->
+
+<section class="features">
+
+    <div class="section-title">
+        <h2>System Features</h2>
+        <p>Advanced AI-powered capabilities for intelligent refrigerator management.</p>
+    </div>
+
+    <div class="feature-grid">
+
+        <div class="feature-card">
+            <i class="fa-solid fa-robot"></i>
+            <h3>AI Detection</h3>
+            <p>Detect refrigerator items using YOLOv3 and OpenCV.</p>
+        </div>
+
+        <div class="feature-card">
+            <i class="fa-solid fa-video"></i>
+            <h3>Live Camera</h3>
+            <p>Real-time food detection through webcam streaming.</p>
+        </div>
+
+        <div class="feature-card">
+            <i class="fa-solid fa-box-open"></i>
+            <h3>Inventory Tracking</h3>
+            <p>Automatically maintain available products inside the refrigerator.</p>
+        </div>
+
+        <div class="feature-card">
+            <i class="fa-solid fa-clock"></i>
+            <h3>Expiry Monitoring</h3>
+            <p>Track expiry dates and notify users before products expire.</p>
+        </div>
+
+        <div class="feature-card">
+            <i class="fa-solid fa-cart-shopping"></i>
+            <h3>Shopping Recommendation</h3>
+            <p>Automatically generate shopping lists when products run out.</p>
+        </div>
+
+        <div class="feature-card">
+            <i class="fa-solid fa-temperature-half"></i>
+            <h3>Temperature Aware Storage</h3>
+            <p>Store food according to shelf temperature ranges.</p>
+        </div>
+
+        <div class="feature-card">
+            <i class="fa-solid fa-database"></i>
+            <h3>SQLite Database</h3>
+            <p>Fast and lightweight embedded database for Raspberry Pi.</p>
+        </div>
+
+        <div class="feature-card">
+            <i class="fa-solid fa-microchip"></i>
+            <h3>Raspberry Pi Ready</h3>
+            <p>Designed for low-cost deployment using Raspberry Pi hardware.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =======================================================
+                  TECHNOLOGY STACK
+======================================================== -->
+
+<section class="technology">
+
+    <div class="section-title">
+        <h2>Technology Stack</h2>
+        <p>Built using modern Computer Vision and Web technologies.</p>
+    </div>
+
+    <div class="tech-grid">
+
+        <div class="tech-box">
+            <i class="fa-brands fa-python"></i>
+            <h3>Python</h3>
+        </div>
+
+        <div class="tech-box">
+            <i class="fa-solid fa-eye"></i>
+            <h3>OpenCV</h3>
+        </div>
+
+        <div class="tech-box">
+            <i class="fa-solid fa-brain"></i>
+            <h3>YOLOv3</h3>
+        </div>
+
+        <div class="tech-box">
+            <i class="fa-solid fa-server"></i>
+            <h3>Flask</h3>
+        </div>
+
+        <div class="tech-box">
+            <i class="fa-solid fa-database"></i>
+            <h3>SQLite</h3>
+        </div>
+
+        <div class="tech-box">
+            <i class="fa-solid fa-microchip"></i>
+            <h3>Raspberry Pi</h3>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =======================================================
+                  SYSTEM STATUS
+======================================================== -->
+
+<section class="system-status">
+
+    <div class="section-title">
+        <h2>System Status</h2>
+        <p>Current operational status of all major modules.</p>
+    </div>
+
+    <div class="status-grid">
+
+        <div class="status-box online">
+            <h3>Flask Server</h3>
+            <span>🟢 Online</span>
+        </div>
+
+        <div class="status-box online">
+            <h3>SQLite Database</h3>
+            <span>🟢 Connected</span>
+        </div>
+
+        <div class="status-box online">
+            <h3>YOLOv3 Model</h3>
+            <span>🟢 Loaded</span>
+        </div>
+
+        <div class="status-box online">
+            <h3>Camera</h3>
+            <span>🟢 Ready</span>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =======================================================
+                    PROJECT INFO
+======================================================== -->
+
+<section class="project-info">
+
+    <div class="section-title">
+        <h2>Project Information</h2>
+    </div>
+
+    <table class="project-table">
+
+        <tr>
+            <th>Project</th>
+            <td>Smart Refrigerator Management System</td>
+        </tr>
+
+        <tr>
+            <th>Domain</th>
+            <td>Artificial Intelligence & Computer Vision</td>
+        </tr>
+
+        <tr>
+            <th>Framework</th>
+            <td>Flask</td>
+        </tr>
+
+        <tr>
+            <th>Database</th>
+            <td>SQLite</td>
+        </tr>
+
+        <tr>
+            <th>Object Detection</th>
+            <td>YOLOv3 + OpenCV</td>
+        </tr>
+
+        <tr>
+            <th>Target Hardware</th>
+            <td>Raspberry Pi</td>
+        </tr>
+
+        <tr>
+            <th>Future Upgrade</th>
+            <td>Custom YOLOv3 Dataset (Apple, Mango, Orange, Pomegranate)</td>
+        </tr>
+
+    </table>
+
+</section>
+
+{% endblock %}

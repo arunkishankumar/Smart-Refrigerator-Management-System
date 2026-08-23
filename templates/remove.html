@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+
+{% block title %}
+Remove Item
+{% endblock %}
+
+{% block content %}
+
+<section class="py-5">
+
+    <div class="container">
+
+        <h2 class="section-title">
+
+            <i class="fa-solid fa-trash"></i>
+
+            Remove Item from Refrigerator
+
+        </h2>
+
+        <div class="form-container">
+
+            <form method="POST">
+
+                {{ form.hidden_tag() }}
+
+                <div class="mb-4">
+
+                    <label class="form-label">
+
+                        Product
+
+                    </label>
+
+                    {{ form.productname(class="form-select") }}
+
+                </div>
+
+                <div class="mb-4">
+
+                    <label class="form-label">
+
+                        Quantity
+
+                    </label>
+
+                    {{ form.quantity(class="form-control", placeholder="Enter Quantity") }}
+
+                </div>
+
+                <div class="d-grid">
+
+                    <button type="submit" class="btn btn-danger btn-lg">
+
+                        <i class="fa-solid fa-trash"></i>
+
+                        Remove Item
+
+                    </button>
+
+                </div>
+
+            </form>
+
+            {% if message %}
+
+            <div class="alert alert-info mt-4">
+
+                {{ message }}
+
+            </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
