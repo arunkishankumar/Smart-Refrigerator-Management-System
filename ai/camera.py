@@ -16,7 +16,6 @@ camera = None
 # ======================================================
 
 last_detection = 0
-
 last_detections = []
 
 
@@ -48,7 +47,6 @@ def get_camera():
     return camera
 
 
-
 # ======================================================
 # Generate Frames
 # ======================================================
@@ -58,149 +56,136 @@ def generate_frames(callback=None):
     global last_detection
     global last_detections
 
-
     cam = get_camera()
 
+    try:
 
-    while True:
+        while True:
 
+            # ==========================================
+            # Check Camera
+            # ==========================================
 
-        if not cam.isOpened():
+            if not cam.isOpened():
+                break
 
-            break
+            # ==========================================
+            # Read Frame
+            # ==========================================
 
+            success, frame = cam.read()
 
+            if not success:
+                continue
 
-        success, frame = cam.read()
+            current_time = time.time()
 
+            # ==========================================
+            # YOLO Detection Every 1 Second
+            # ==========================================
 
-        if not success:
+            if current_time - last_detection >= 1:
 
-            continue
+                last_detections = detect_items(
+                    frame
+                )
 
+                last_detection = current_time
 
+                # ======================================
+                # Optional Callback
+                # ======================================
 
-        current_time = time.time()
+                if callback:
 
+                    callback(
+                        last_detections
+                    )
 
+            # ==========================================
+            # Keep Previous Detections
+            # ==========================================
 
-        # ==============================================
-        # YOLO Detection Every 1 Second
-        # ==============================================
+            detections = last_detections
 
-        if current_time - last_detection >= 1:
+            # ==========================================
+            # Draw Bounding Boxes
+            # ==========================================
 
+            for item in detections:
 
-            last_detections = detect_items(
+                x, y, w, h = item["box"]
+
+                name = item["name"]
+
+                confidence = item["confidence"]
+
+                # --------------------------------------
+                # Bounding Box
+                # --------------------------------------
+
+                cv2.rectangle(
+                    frame,
+                    (x, y),
+                    (x + w, y + h),
+                    (0, 255, 0),
+                    2
+                )
+
+                # --------------------------------------
+                # Label
+                # --------------------------------------
+
+                cv2.putText(
+                    frame,
+                    f"{name} {confidence * 100:.1f}%",
+                    (x, max(y - 10, 20)),
+                    cv2.FONT_HERSHEY_SIMPLEX,
+                    0.6,
+                    (0, 255, 0),
+                    2
+                )
+
+            # ==========================================
+            # Convert Frame to JPEG
+            # ==========================================
+
+            ret, buffer = cv2.imencode(
+                ".jpg",
                 frame
             )
 
+            if not ret:
+                continue
 
-            last_detection = current_time
+            frame_bytes = buffer.tobytes()
 
+            # ==========================================
+            # MJPEG Stream
+            # ==========================================
 
-
-            if callback:
-
-                callback(
-                    last_detections
-                )
-
-
-
-        # Keep previous detections
-        detections = last_detections
-
-
-
-        # ==============================================
-        # Draw Bounding Boxes
-        # ==============================================
-
-        for item in detections:
-
-
-            x, y, w, h = item["box"]
-
-
-            name = item["name"]
-
-
-            confidence = item["confidence"]
-
-
-
-            cv2.rectangle(
-
-                frame,
-
-                (x, y),
-
-                (x + w, y + h),
-
-                (0, 255, 0),
-
-                2
-
+            yield (
+                b"--frame\r\n"
+                b"Content-Type: image/jpeg\r\n\r\n"
+                + frame_bytes
+                + b"\r\n"
             )
 
-
-
-            cv2.putText(
-
-                frame,
-
-                f"{name} {confidence*100:.1f}%",
-
-                (x, y - 10),
-
-                cv2.FONT_HERSHEY_SIMPLEX,
-
-                0.6,
-
-                (0, 255, 0),
-
-                2
-
-            )
-
-
+    except GeneratorExit:
 
         # ==============================================
-        # Convert Frame
+        # Browser disconnected from video stream
         # ==============================================
 
-        ret, buffer = cv2.imencode(
+        pass
 
-            ".jpg",
+    finally:
 
-            frame
+        # ==============================================
+        # Always Release Camera
+        # ==============================================
 
-        )
-
-
-        if not ret:
-
-            continue
-
-
-
-        frame_bytes = buffer.tobytes()
-
-
-
-        yield (
-
-            b"--frame\r\n"
-
-            b"Content-Type: image/jpeg\r\n\r\n"
-
-            + frame_bytes
-
-            + b"\r\n"
-
-        )
-
+        release_camera()
 
 
 # ======================================================
@@ -215,21 +200,15 @@ def camera_status():
     )
 
 
-
 # ======================================================
 # Restart Camera
 # ======================================================
 
 def restart_camera():
 
-    global camera
-
-
     release_camera()
 
-
     get_camera()
-
 
 
 # ======================================================
@@ -239,15 +218,31 @@ def restart_camera():
 def release_camera():
 
     global camera
+    global last_detection
+    global last_detections
 
+    # ==============================================
+    # Release Camera
+    # ==============================================
 
     if camera is not None:
 
+        if camera.isOpened():
 
-        camera.release()
-
+            camera.release()
 
         camera = None
 
+    # ==============================================
+    # Reset Detection Cache
+    # ==============================================
+
+    last_detection = 0
+
+    last_detections = []
+
+    # ==============================================
+    # Close OpenCV Windows
+    # ==============================================
 
     cv2.destroyAllWindows()
