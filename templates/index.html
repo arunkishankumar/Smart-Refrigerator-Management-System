@@ -306,19 +306,19 @@ Dashboard
 
     <div class="card">
         <i class="fa-solid fa-box-open"></i>
-    
+        <h2>{{ inventory_items }}</h2>
         <p>Inventory Items</p>
     </div>
 
     <div class="card">
         <i class="fa-solid fa-cart-shopping"></i>
-       
+        <h2>{{ shopping_items }}</h2>
         <p>Shopping List</p>
     </div>
 
     <div class="card">
         <i class="fa-solid fa-triangle-exclamation"></i>
-        
+        <h2>{{ expiring }}</h2>
         <p>Expiring Soon</p>
     </div>
 
@@ -368,58 +368,47 @@ Dashboard
 
     <div class="action-grid">
 
+        <!-- Inventory -->
         <a href="{{ url_for('inventory.view_content') }}" class="action-card">
             <i class="fa-solid fa-box-open"></i>
             <h3>Inventory</h3>
             <p>View all products stored inside the refrigerator.</p>
         </a>
 
+        <!-- Add Items -->
         <a href="{{ url_for('inventory.update') }}" class="action-card">
             <i class="fa-solid fa-circle-plus"></i>
             <h3>Add Items</h3>
             <p>Add new food items to the refrigerator inventory.</p>
         </a>
-        <h2>AI Detection Workflow</h2>
-        <p>How the Smart Refrigerator processes food items.</p>
-    </div>
+        
+        <!-- Remove Items -->
+        <a href="{{ url_for('inventory.remove') }}" class="action-card">
+            <i class="fa-solid fa-circle-minus"></i>
+            <h3>Remove Items</h3>
+            <p>Remove food items or reduce their quantity.</p>
+        </a>
 
-    <div class="workflow-container">
-
-        <div class="workflow-card">
-            <i class="fa-solid fa-image"></i>
-            <h3>1. Upload Image</h3>
-            <p>User uploads a refrigerator image or uses the live camera.</p>
-        </div>
-
-        <div class="workflow-arrow">
-            <i class="fa-solid fa-arrow-right"></i>
-        </div>
-
-        <div class="workflow-card">
-            <i class="fa-solid fa-brain"></i>
-            <h3>2. YOLOv3 Detection</h3>
-            <p>OpenCV + YOLOv3 identifies visible food items.</p>
-        </div>
-
-        <div class="workflow-arrow">
-            <i class="fa-solid fa-arrow-right"></i>
-        </div>
-
-        <div class="workflow-card">
-            <i class="fa-solid fa-database"></i>
-            <h3>3. Inventory Update</h3>
-            <p>Detected products are mapped to the SQLite inventory.</p>
-        </div>
-
-        <div class="workflow-arrow">
-            <i class="fa-solid fa-arrow-right"></i>
-        </div>
-
-        <div class="workflow-card">
+        <!-- Shopping -->
+        <a href="{{ url_for('shopping.shopping_list') }}" class="action-card">
             <i class="fa-solid fa-cart-shopping"></i>
-            <h3>4. Smart Recommendation</h3>
-            <p>Shopping list and inventory information are updated.</p>
-        </div>
+            <h3>Shopping List</h3>
+            <p>View inventory quantity and items expiring soon.</p>
+        </a>
+
+        <!-- AI Detection -->
+        <a href="{{ url_for('detect.detect') }}" class="action-card">
+            <i class="fa-solid fa-robot"></i>
+            <h3>AI Detection</h3>
+            <p>Detect refrigerator items using YOLOv3 and OpenCV.</p>
+        </a>
+
+        <!-- Live Camera -->
+        <a href="{{ url_for('live.live_detect') }}" class="action-card">
+            <i class="fa-solid fa-video"></i>
+            <h3>Live Camera</h3>
+            <p>Monitor and detect refrigerator items in real time.</p>
+        </a>
 
     </div>
 
@@ -623,5 +612,12 @@ Dashboard
     </table>
 
 </section>
+
+{% endblock %}
+
+
+{% block scripts %}
+
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
 
 {% endblock %}

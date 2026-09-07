@@ -2,7 +2,6 @@ function refreshDashboard() {
 
     const inventory = document.getElementById("inventory-count");
     const shopping = document.getElementById("shopping-count");
-    const expiring = document.getElementById("expiring-count");
     const detected = document.getElementById("last-detected");
 
     fetch("/api/dashboard")
@@ -14,9 +13,6 @@ function refreshDashboard() {
 
         if (shopping)
             shopping.innerHTML = data.shopping;
-
-        if (expiring)
-            expiring.innerHTML = data.expiring;
 
         if (detected) {
 
@@ -33,7 +29,7 @@ function refreshDashboard() {
 
 
 // Refresh every 2 seconds
-setInterval(refreshDashboard, 2000);
+setInterval(refreshDashboard, 10000);
 
 // Run once when page loads
 window.onload = refreshDashboard;

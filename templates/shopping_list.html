@@ -1,3 +1,4 @@
+```html
 {% extends "index.html" %}
 
 {% block content %}
@@ -6,153 +7,163 @@
 
 <div class="container">
 
-<h2 class="section-title">
-    <i class="fa-solid fa-cart-shopping"></i>
-    Shopping List
-</h2>
+    <h2 class="section-title">
+        <i class="fa-solid fa-cart-shopping"></i>
+        Shopping List
+    </h2>
 
-<div class="form-container">
+    <div class="form-container">
 
-<form method="POST">
+        <form method="POST">
 
-{{ form.hidden_tag() }}
+            {{ form.hidden_tag() }}
 
-<div class="mb-4">
+            <div class="mb-4">
 
-<label class="form-label">
+                <label class="form-label">
+                    Display Option
+                </label>
 
-Display Option
+                {{ form.x(class="form-select") }}
 
-</label>
+            </div>
 
-{{ form.x(class="form-select") }}
+            <div class="d-grid">
 
-</div>
+                {{ form.submit(class="btn btn-primary btn-lg") }}
 
-<div class="d-grid">
+            </div>
 
-{{ form.submit(class="btn btn-primary btn-lg") }}
+        </form>
 
-</div>
+    </div>
 
-</form>
 
-</div>
+    {# ==========================================
+       Quantity View
+       ========================================== #}
 
+    {% if type_ == "0" %}
 
-{% if type_ == "0" %}
+    <div class="table-container mt-4">
 
-<div class="table-container mt-4">
+        <h4 class="mb-3">
 
-<h4 class="mb-3">
+            <i class="fa-solid fa-boxes-stacked"></i>
 
-<i class="fa-solid fa-trash"></i>
+            Current Inventory Quantity
 
-Removed Items
+        </h4>
 
-</h4>
+        {% if rows %}
 
-{% if rows %}
+        <table class="table table-hover align-middle">
 
-<table class="table table-hover align-middle">
+            <thead>
 
-<thead>
+                <tr>
 
-<tr>
+                    <th>Product</th>
+                    <th>Quantity</th>
 
-<th>Item</th>
+                </tr>
 
-</tr>
+            </thead>
 
-</thead>
+            <tbody>
 
-<tbody>
+                {% for row in rows %}
 
-{% for row in rows %}
+                <tr>
 
-<tr>
+                    <td>{{ row[0] }}</td>
 
-<td>{{ row[0] }}</td>
+                    <td>{{ row[1] }}</td>
 
-</tr>
+                </tr>
 
-{% endfor %}
+                {% endfor %}
 
-</tbody>
+            </tbody>
 
-</table>
+        </table>
 
-{% else %}
+        {% else %}
 
-<div class="alert alert-info">
+        <div class="alert alert-info">
 
-No removed items found.
+            No inventory items found.
 
-</div>
+        </div>
 
-{% endif %}
+        {% endif %}
 
-</div>
+    </div>
 
 
-{% elif type_ == "1" %}
+    {# ==========================================
+       Expiry View
+       ========================================== #}
 
-<div class="table-container mt-4">
+    {% elif type_ == "1" %}
 
-<h4 class="mb-3">
+    <div class="table-container mt-4">
 
-<i class="fa-solid fa-triangle-exclamation text-warning"></i>
+        <h4 class="mb-3">
 
-Items Expiring Within 2 Days
+            <i class="fa-solid fa-triangle-exclamation text-warning"></i>
 
-</h4>
+            Items Expiring Within 2 Days
 
-{% if rows %}
+        </h4>
 
-<table class="table table-hover align-middle">
+        {% if rows %}
 
-<thead>
+        <table class="table table-hover align-middle">
 
-<tr>
+            <thead>
 
-<th>Item</th>
+                <tr>
 
-</tr>
+                    <th>Item</th>
 
-</thead>
+                </tr>
 
-<tbody>
+            </thead>
 
-{% for row in rows %}
+            <tbody>
 
-<tr>
+                {% for row in rows %}
 
-<td>{{ row[0] }}</td>
+                <tr>
 
-</tr>
+                    <td>{{ row[0] }}</td>
 
-{% endfor %}
+                </tr>
 
-</tbody>
+                {% endfor %}
 
-</table>
+            </tbody>
 
-{% else %}
+        </table>
 
-<div class="alert alert-success">
+        {% else %}
 
-No expiring items found.
+        <div class="alert alert-success">
 
-</div>
+            No items expiring within 2 days.
 
-{% endif %}
+        </div>
 
-</div>
+        {% endif %}
 
-{% endif %}
+    </div>
+
+    {% endif %}
 
 </div>
 
 </section>
 
 {% endblock %}
+```

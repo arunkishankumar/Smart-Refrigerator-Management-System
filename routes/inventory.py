@@ -24,7 +24,10 @@ from forms import (
 
 )
 
-from services.inventory_service import add_item_to_inventory
+from services.inventory_service import (
+    add_item_to_inventory,
+    remove_item_from_inventory
+)
 # =====================================================
 # Inventory Blueprint
 # =====================================================
@@ -128,31 +131,25 @@ def home():
 
     # Expiring Items
 
-    expiry_date = (
-        datetime.now().date()
-        +
-        timedelta(days=2)
-    )
+    today = datetime.now().date()
+    expiry_date = today + timedelta(days=2)
 
+    cur.execute("""
+    SELECT COUNT(*)
+    FROM current_contents
+    WHERE userid=?
+    AND expirydate>=?
+    AND expirydate<=?
+""", (
+    userid,
+    today,
+    expiry_date
+))
 
-    cur.execute(
-        """
-        SELECT COUNT(*)
-        FROM current_contents
-        WHERE userid=?
-        AND expirydate<=?
-        """,
-        (
-            userid,
-            expiry_date
-        )
-    )
-
-    expiring = cur.fetchone()[0]
-
-
-    con.close()
-
+    expiring_soon = cur.fetchone()[0]
+    print("TODAY:", today)
+    print("EXPIRY LIMIT:", expiry_date)
+    print("EXPIRING SOON:", expiring_soon)
 
 
     current_date = datetime.now().strftime(
@@ -183,39 +180,39 @@ def home():
 
     return render_template(
 
-        "index.html",
+    "index.html",
 
-        user=userid,
+    user=userid,
 
-        form=form,
+    form=form,
 
-        total_products=total_products,
+    total_products=total_products,
 
-        total_categories=total_categories,
+    total_categories=total_categories,
 
-        total_shelves=total_shelves,
+    total_shelves=total_shelves,
 
-        inventory_items=inventory_items,
+    inventory_items=inventory_items,
 
-        shopping_items=shopping_items,
+    shopping_items=shopping_items,
 
-        expiring=expiring,
+    expiring=expiring_soon,
 
-        current_date=current_date,
+    current_date=current_date,
 
-        current_time=current_time,
+    current_time=current_time,
 
-        ai_status=ai_status,
+    ai_status=ai_status,
 
-        database_status=database_status,
+    database_status=database_status,
 
-        camera_status=camera_status,
+    camera_status=camera_status,
 
-        server_status=server_status,
+    server_status=server_status,
 
-        last_detected=last_detected
+    last_detected=last_detected
 
-    )
+)
 @inventory_bp.route("/view-content", methods=["GET", "POST"])
 def view_content():
 
@@ -454,34 +451,26 @@ def remove():
 
     if form.validate_on_submit():
 
-        from app import removefunction
-
-        status = removefunction(
-
+        status = remove_item_from_inventory(
+            userid,
             form.productname.data,
-
             form.quantity.data
-
         )
 
         if status == 0:
-
             message = "Successfully Removed"
 
         elif status == 1:
-
             message = "Item Not Found"
 
         elif status == 2:
-
             message = "Insufficient Quantity"
 
+        else:
+            message = "Unable to Remove Item"
+
     return render_template(
-
         "remove.html",
-
         form=form,
-
         message=message
-
     )

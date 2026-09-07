@@ -47,38 +47,49 @@ def shopping_list():
         con = sqlite3.connect(Config.REFRIGERATOR_DB)
         cur = con.cursor()
 
-        # -----------------------------------
-        # Removed / Shopping Items
-        # -----------------------------------
+        # ======================================
+        # Quantity View
+        # ======================================
 
         if type_ == "0":
 
             cur.execute("""
-                SELECT DISTINCT products.productname
-                FROM shoppinglist
+                SELECT
+                    products.productname,
+                    current_contents.quantity
+                FROM current_contents
                 JOIN products
-                ON shoppinglist.itemid = products.productid
-                WHERE shoppinglist.userid = ?
+                    ON current_contents.itemid = products.productid
+                WHERE current_contents.userid = ?
+                ORDER BY products.productname
             """, (userid,))
 
             rows = cur.fetchall()
 
-        # -----------------------------------
-        # Expiring Items
-        # -----------------------------------
+        # ======================================
+        # Expiry View
+        # ======================================
 
         elif type_ == "1":
 
-            expiry = datetime.now().date() + timedelta(days=2)
+            today = datetime.now().date()
+            expiry_limit = today + timedelta(days=2)
 
             cur.execute("""
-                SELECT DISTINCT products.productname
+                SELECT DISTINCT
+                    products.productname
                 FROM current_contents
                 JOIN products
-                ON current_contents.itemid = products.productid
+                    ON current_contents.itemid = products.productid
                 WHERE current_contents.userid = ?
+                AND current_contents.expirydate >= ?
                 AND current_contents.expirydate <= ?
-            """, (userid, expiry))
+                ORDER BY current_contents.expirydate
+            """, (
+                userid,
+                today,
+                expiry_limit
+            ))
 
             rows = cur.fetchall()
 
