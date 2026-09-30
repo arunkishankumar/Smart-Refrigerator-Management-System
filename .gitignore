@@ -10,7 +10,6 @@ __pycache__/
 # Environment / Secrets
 # ==============================
 .env
-Create .env
 
 # ==============================
 # IDE / Editor
@@ -21,10 +20,10 @@ Create .env
 # ==============================
 # SQLite / Database
 # ==============================
+*.db
 *.db-journal
 *.db-wal
 *.db-shm
-database/*.db
 
 # ==============================
 # User Uploaded Files
