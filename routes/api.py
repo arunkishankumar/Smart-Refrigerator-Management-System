@@ -87,25 +87,24 @@ def dashboard():
 
 
 
-        # Expiring Items
+       # Expiring Items
 
-        expiry = (
-            datetime.now().date()
-            +
-            timedelta(days=2)
-        )
+        today = datetime.now().date()
 
+        expiry = today + timedelta(days=2)
 
         cur.execute("""
-            SELECT COUNT(*)
-            FROM current_contents
-            WHERE userid=?
-            AND expirydate<=?
+        SELECT COUNT(*)
+        FROM current_contents
+        WHERE userid=?
+        AND expirydate>=?
+        AND expirydate<=?
         """,
-        (
-            currentuser,
-            expiry
-        ))
+(
+    currentuser,
+    today,
+    expiry
+))
 
 
         expiring = cur.fetchone()[0]

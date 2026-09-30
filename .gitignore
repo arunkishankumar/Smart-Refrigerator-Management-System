@@ -1,22 +1,42 @@
+# ==============================
 # Python
+# ==============================
 __pycache__/
 *.pyc
+*.pyo
+*.pyd
 
-# Environment / secrets
+# ==============================
+# Environment / Secrets
+# ==============================
 .env
+Create .env
 
-# IDE
+# ==============================
+# IDE / Editor
+# ==============================
 .vscode/
 .idea/
 
-# Database temporary files
+# ==============================
+# SQLite / Database
+# ==============================
 *.db-journal
+*.db-wal
+*.db-shm
+database/*.db
 
-# User uploaded images
+# ==============================
+# User Uploaded Files
+# ==============================
 uploads/*
 
-# Generated detection results
+# ==============================
+# Generated Detection Results
+# ==============================
 static/results/*
 
-# YOLO large model weights
+# ==============================
+# YOLO Model Weights
+# ==============================
 *.weights

@@ -40,13 +40,9 @@ latest_items = []
 # =====================================================
 
 PRODUCT_MAP = {
-
-    "Apple": 201,
-
-    "Orange": 202,
-
-    "Banana": 203
-
+    "apple": 201,
+    "orange": 202,
+    "banana": 705
 }
 
 
@@ -127,20 +123,15 @@ def detect():
 
                 if total_objects > 0:
 
-                    average_confidence = round(
-
-                        sum(
-                            item["confidence"]
-                            for item in detections
-                        ) / total_objects,
-
-                        2
-
-                    )
+                 average_confidence = round(
+                sum(item["confidence"] for item in detections) / total_objects,
+                  3
+                        )
 
                 latest_items.clear()
 
                 latest_items.extend(detections)
+                print("DETECTIONS FOR INVENTORY:", detections)
 
                 # =====================================
                 # Count Objects
@@ -168,23 +159,19 @@ def detect():
 
                         productid,
 
-                        1,
+                        4,
 
                         qty
 
                     )
 
                     print(
-
-                        f"{item_name} | "
-
-                        f"ProductID={productid} | "
-
-                        f"Quantity={qty} | "
-
-                        f"Status={status}"
-
-                    )
+                    "INVENTORY UPDATE:",
+                    item_name,
+                    "ProductID=", productid,
+                    "Quantity=", qty,
+                    "Status=", status
+                     )
 
 
                 # =====================================

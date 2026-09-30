@@ -1,22 +1,33 @@
 import cv2
 import time
+import threading
 
 from models.detect_v3 import detect_items
 
 
 # ======================================================
-# Camera (Lazy Loading)
+# Camera
 # ======================================================
 
 camera = None
 
+camera_lock = threading.Lock()
+detection_lock = threading.Lock()
+
 
 # ======================================================
-# Detection Cache
+# Detection State
 # ======================================================
+
+last_detections = []
+
+detection_thread = None
+detection_running = False
 
 last_detection = 0
-last_detections = []
+
+DETECTION_INTERVAL = 0.30
+DETECTION_HOLD_TIME = 1.0
 
 
 # ======================================================
@@ -27,24 +38,115 @@ def get_camera():
 
     global camera
 
-    if camera is None or not camera.isOpened():
+    with camera_lock:
 
-        camera = cv2.VideoCapture(
-            0,
-            cv2.CAP_DSHOW
-        )
+        if camera is None or not camera.isOpened():
 
-        camera.set(
-            cv2.CAP_PROP_FRAME_WIDTH,
-            640
-        )
+            camera = cv2.VideoCapture(
+                0,
+                cv2.CAP_DSHOW
+            )
 
-        camera.set(
-            cv2.CAP_PROP_FRAME_HEIGHT,
-            480
-        )
+            camera.set(
+                cv2.CAP_PROP_FRAME_WIDTH,
+                640
+            )
+
+            camera.set(
+                cv2.CAP_PROP_FRAME_HEIGHT,
+                480
+            )
+
+            camera.set(
+                cv2.CAP_PROP_BUFFERSIZE,
+                1
+            )
 
     return camera
+
+
+# ======================================================
+# Detection Thread
+# ======================================================
+
+def detection_worker():
+
+    global last_detections
+    global last_detection
+    global detection_running
+
+    detection_running = True
+
+    while detection_running:
+
+        cam = camera
+
+        if cam is None or not cam.isOpened():
+
+            time.sleep(0.1)
+
+            continue
+
+        success, frame = cam.read()
+
+        if not success:
+
+            time.sleep(0.05)
+
+            continue
+
+        current_time = time.time()
+
+        if (
+            current_time - last_detection
+            >= DETECTION_INTERVAL
+        ):
+
+            detections = detect_items(frame)
+
+            with detection_lock:
+
+                if detections:
+
+                    last_detections = detections
+
+                    last_detection = current_time
+
+                else:
+
+                    # Keep previous detection briefly
+                    if (
+                        current_time - last_detection
+                        > DETECTION_HOLD_TIME
+                    ):
+
+                        last_detections = []
+
+        time.sleep(0.01)
+
+
+# ======================================================
+# Start Detection Thread
+# ======================================================
+
+def start_detection():
+
+    global detection_thread
+    global detection_running
+
+    if (
+        detection_thread is None
+        or not detection_thread.is_alive()
+    ):
+
+        detection_running = True
+
+        detection_thread = threading.Thread(
+            target=detection_worker,
+            daemon=True
+        )
+
+        detection_thread.start()
 
 
 # ======================================================
@@ -53,60 +155,47 @@ def get_camera():
 
 def generate_frames(callback=None):
 
-    global last_detection
     global last_detections
 
     cam = get_camera()
+
+    start_detection()
 
     try:
 
         while True:
 
             # ==========================================
-            # Check Camera
-            # ==========================================
-
-            if not cam.isOpened():
-                break
-
-            # ==========================================
-            # Read Frame
+            # Read Camera Frame
             # ==========================================
 
             success, frame = cam.read()
 
             if not success:
+
+                time.sleep(0.01)
+
                 continue
 
-            current_time = time.time()
-
             # ==========================================
-            # YOLO Detection Every 1 Second
+            # Get Latest Detection
             # ==========================================
 
-            if current_time - last_detection >= 1:
+            with detection_lock:
 
-                last_detections = detect_items(
-                    frame
+                detections = list(
+                    last_detections
                 )
 
-                last_detection = current_time
-
-                # ======================================
-                # Optional Callback
-                # ======================================
-
-                if callback:
-
-                    callback(
-                        last_detections
-                    )
-
             # ==========================================
-            # Keep Previous Detections
+            # Callback
             # ==========================================
 
-            detections = last_detections
+            if callback:
+
+                callback(
+                    detections
+                )
 
             # ==========================================
             # Draw Bounding Boxes
@@ -120,10 +209,6 @@ def generate_frames(callback=None):
 
                 confidence = item["confidence"]
 
-                # --------------------------------------
-                # Bounding Box
-                # --------------------------------------
-
                 cv2.rectangle(
                     frame,
                     (x, y),
@@ -131,10 +216,6 @@ def generate_frames(callback=None):
                     (0, 255, 0),
                     2
                 )
-
-                # --------------------------------------
-                # Label
-                # --------------------------------------
 
                 cv2.putText(
                     frame,
@@ -147,7 +228,7 @@ def generate_frames(callback=None):
                 )
 
             # ==========================================
-            # Convert Frame to JPEG
+            # JPEG
             # ==========================================
 
             ret, buffer = cv2.imencode(
@@ -156,12 +237,13 @@ def generate_frames(callback=None):
             )
 
             if not ret:
+
                 continue
 
             frame_bytes = buffer.tobytes()
 
             # ==========================================
-            # MJPEG Stream
+            # MJPEG
             # ==========================================
 
             yield (
@@ -173,17 +255,9 @@ def generate_frames(callback=None):
 
     except GeneratorExit:
 
-        # ==============================================
-        # Browser disconnected from video stream
-        # ==============================================
-
         pass
 
     finally:
-
-        # ==============================================
-        # Always Release Camera
-        # ==============================================
 
         release_camera()
 
@@ -218,12 +292,14 @@ def restart_camera():
 def release_camera():
 
     global camera
-    global last_detection
+    global detection_running
+    global detection_thread
     global last_detections
+    global last_detection
 
-    # ==============================================
-    # Release Camera
-    # ==============================================
+    detection_running = False
+
+    detection_thread = None
 
     if camera is not None:
 
@@ -233,16 +309,10 @@ def release_camera():
 
         camera = None
 
-    # ==============================================
-    # Reset Detection Cache
-    # ==============================================
+    with detection_lock:
+
+        last_detections = []
 
     last_detection = 0
-
-    last_detections = []
-
-    # ==============================================
-    # Close OpenCV Windows
-    # ==============================================
 
     cv2.destroyAllWindows()
