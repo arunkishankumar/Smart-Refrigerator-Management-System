@@ -11,10 +11,7 @@ import sqlite3
 from forms import LoginForm
 from config import Config
 
-
-# =====================================================
 # Auth Blueprint
-# =====================================================
 
 auth_bp = Blueprint(
     "auth",
@@ -22,9 +19,7 @@ auth_bp = Blueprint(
 )
 
 
-# =====================================================
 # Login
-# =====================================================
 
 @auth_bp.route("/", methods=["GET", "POST"])
 @auth_bp.route("/login", methods=["GET", "POST"])
@@ -98,9 +93,7 @@ def login():
     )
 
 
-# =====================================================
 # Logout
-# =====================================================
 
 @auth_bp.route("/logout")
 def logout():

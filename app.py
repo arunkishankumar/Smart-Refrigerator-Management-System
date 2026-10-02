@@ -17,16 +17,12 @@ from routes.live import live_bp
 from routes.api import api_bp
 
 
-# ==========================================
 # Flask App
-# ==========================================
 
 app = Flask(__name__)
 
 
-# ==========================================
 # Secret Key
-# ==========================================
 
 app.secret_key = os.environ.get(
 
@@ -37,9 +33,7 @@ app.secret_key = os.environ.get(
 )
 
 
-# ==========================================
 # Upload Folder Route
-# ==========================================
 
 @app.route("/uploads/<filename>")
 def uploaded_file(filename):
@@ -53,9 +47,7 @@ def uploaded_file(filename):
     )
 
 
-# ==========================================
 # Register Blueprints
-# ==========================================
 
 app.register_blueprint(auth_bp)
 
@@ -72,9 +64,7 @@ app.register_blueprint(live_bp)
 app.register_blueprint(api_bp)
 
 
-# ==========================================
 # Error Handlers
-# ==========================================
 
 @app.errorhandler(404)
 def not_found(error):
@@ -96,9 +86,7 @@ def internal_error(error):
     ), 500
 
 
-# ==========================================
 # Run Application
-# ==========================================
 
 if __name__ == "__main__":
 

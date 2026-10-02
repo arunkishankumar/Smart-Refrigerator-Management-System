@@ -11,9 +11,7 @@ import sqlite3
 from config import Config
 
 
-# ==========================================
 # Settings Blueprint
-# ==========================================
 
 settings_bp = Blueprint(
     "settings",
@@ -21,9 +19,7 @@ settings_bp = Blueprint(
 )
 
 
-# ==========================================
 # Refrigerator Settings
-# ==========================================
 
 @settings_bp.route("/refrigerator-settings")
 def refrigerator_settings():

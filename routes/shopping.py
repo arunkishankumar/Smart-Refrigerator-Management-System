@@ -13,9 +13,7 @@ from config import Config
 from forms import ShoppingListForm
 
 
-# ==========================================
 # Shopping Blueprint
-# ==========================================
 
 shopping_bp = Blueprint(
     "shopping",
@@ -23,9 +21,7 @@ shopping_bp = Blueprint(
 )
 
 
-# ==========================================
 # Shopping List
-# ==========================================
 
 @shopping_bp.route("/shopping-list", methods=["GET", "POST"])
 def shopping_list():
@@ -47,9 +43,7 @@ def shopping_list():
         con = sqlite3.connect(Config.REFRIGERATOR_DB)
         cur = con.cursor()
 
-        # ======================================
         # Quantity View
-        # ======================================
 
         if type_ == "0":
 
@@ -66,9 +60,7 @@ def shopping_list():
 
             rows = cur.fetchall()
 
-        # ======================================
         # Expiry View
-        # ======================================
 
         elif type_ == "1":
 

@@ -4,21 +4,14 @@ import threading
 
 from models.detect_v3 import detect_items
 
-
-# ======================================================
 # Camera
-# ======================================================
 
 camera = None
 
 camera_lock = threading.Lock()
 detection_lock = threading.Lock()
 
-
-# ======================================================
 # Detection State
-# ======================================================
-
 last_detections = []
 
 detection_thread = None
@@ -30,9 +23,7 @@ DETECTION_INTERVAL = 0.30
 DETECTION_HOLD_TIME = 1.0
 
 
-# ======================================================
 # Get Camera
-# ======================================================
 
 def get_camera():
 
@@ -65,9 +56,7 @@ def get_camera():
     return camera
 
 
-# ======================================================
 # Detection Thread
-# ======================================================
 
 def detection_worker():
 
@@ -124,10 +113,7 @@ def detection_worker():
 
         time.sleep(0.01)
 
-
-# ======================================================
 # Start Detection Thread
-# ======================================================
 
 def start_detection():
 
@@ -149,9 +135,7 @@ def start_detection():
         detection_thread.start()
 
 
-# ======================================================
 # Generate Frames
-# ======================================================
 
 def generate_frames(callback=None):
 
@@ -165,9 +149,7 @@ def generate_frames(callback=None):
 
         while True:
 
-            # ==========================================
             # Read Camera Frame
-            # ==========================================
 
             success, frame = cam.read()
 
@@ -177,9 +159,7 @@ def generate_frames(callback=None):
 
                 continue
 
-            # ==========================================
             # Get Latest Detection
-            # ==========================================
 
             with detection_lock:
 
@@ -187,9 +167,7 @@ def generate_frames(callback=None):
                     last_detections
                 )
 
-            # ==========================================
             # Callback
-            # ==========================================
 
             if callback:
 
@@ -197,9 +175,7 @@ def generate_frames(callback=None):
                     detections
                 )
 
-            # ==========================================
             # Draw Bounding Boxes
-            # ==========================================
 
             for item in detections:
 
@@ -227,9 +203,7 @@ def generate_frames(callback=None):
                     2
                 )
 
-            # ==========================================
             # JPEG
-            # ==========================================
 
             ret, buffer = cv2.imencode(
                 ".jpg",
@@ -242,9 +216,7 @@ def generate_frames(callback=None):
 
             frame_bytes = buffer.tobytes()
 
-            # ==========================================
             # MJPEG
-            # ==========================================
 
             yield (
                 b"--frame\r\n"
@@ -262,9 +234,7 @@ def generate_frames(callback=None):
         release_camera()
 
 
-# ======================================================
 # Camera Status
-# ======================================================
 
 def camera_status():
 
@@ -274,9 +244,7 @@ def camera_status():
     )
 
 
-# ======================================================
 # Restart Camera
-# ======================================================
 
 def restart_camera():
 
@@ -284,10 +252,7 @@ def restart_camera():
 
     get_camera()
 
-
-# ======================================================
 # Release Camera
-# ======================================================
 
 def release_camera():
 

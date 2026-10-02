@@ -5,9 +5,7 @@ class Config:
 
     BASE_DIR = os.path.abspath(os.path.dirname(__file__))
 
-    # =====================================
     # Database
-    # =====================================
 
     DATABASE_DIR = os.path.join(
         BASE_DIR,
@@ -24,9 +22,7 @@ class Config:
         "refrigerator.db"
     )
 
-    # =====================================
     # Upload Folder
-    # =====================================
 
     UPLOAD_FOLDER = os.path.join(
         BASE_DIR,
@@ -39,9 +35,7 @@ class Config:
         "jpeg"
     }
 
-    # =====================================
     # YOLO Files
-    # =====================================
 
     YOLO_DIR = os.path.join(
         BASE_DIR,
@@ -63,9 +57,7 @@ class Config:
         "coco.names"
     )
 
-    # =====================================
     # Flask Secret Key
-    # =====================================
 
     SECRET_KEY = os.environ.get(
         "SECRET_KEY",

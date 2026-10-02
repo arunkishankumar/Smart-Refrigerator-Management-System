@@ -28,9 +28,9 @@ from services.inventory_service import (
     add_item_to_inventory,
     remove_item_from_inventory
 )
-# =====================================================
+
 # Inventory Blueprint
-# =====================================================
+
 
 inventory_bp = Blueprint(
 

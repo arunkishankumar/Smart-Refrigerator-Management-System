@@ -5,9 +5,7 @@ from datetime import datetime, timedelta
 from config import Config
 
 
-# =====================================================
 # Update Shopping List
-# =====================================================
 
 def update_shopping_list(userid):
 
@@ -17,9 +15,7 @@ def update_shopping_list(userid):
 
             cur = con.cursor()
 
-            # -----------------------------------------
             # Remove Previous Expiring Entries
-            # -----------------------------------------
 
             cur.execute("""
 
@@ -30,9 +26,7 @@ def update_shopping_list(userid):
 
             """, (userid,))
 
-            # -----------------------------------------
             # Find Expiring Items
-            # -----------------------------------------
 
             expiry_date = (
                 datetime.now().date()
@@ -57,9 +51,7 @@ def update_shopping_list(userid):
 
             items = cur.fetchall()
 
-            # -----------------------------------------
             # Insert Into Shopping List
-            # -----------------------------------------
 
             for item in items:
 

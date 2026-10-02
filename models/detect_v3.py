@@ -3,9 +3,7 @@ import numpy as np
 import os
 
 
-# =====================================================
 # YOLO File Paths
-# =====================================================
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -29,9 +27,7 @@ NAMES_PATH = os.path.join(
 )
 
 
-# =====================================================
 # Load Class Names
-# =====================================================
 
 with open(NAMES_PATH, "r") as f:
 
@@ -41,9 +37,7 @@ with open(NAMES_PATH, "r") as f:
     ]
 
 
-# =====================================================
 # Only Fruit Classes
-# =====================================================
 
 TARGET_CLASSES = [
     "apple",
@@ -52,9 +46,7 @@ TARGET_CLASSES = [
 ]
 
 
-# =====================================================
 # Load YOLO Model
-# =====================================================
 
 net = cv2.dnn.readNet(
     WEIGHTS_PATH,
@@ -62,9 +54,7 @@ net = cv2.dnn.readNet(
 )
 
 
-# =====================================================
 # Detection Function
-# =====================================================
 
 def detect_items(
         image,
@@ -103,9 +93,7 @@ def detect_items(
     class_ids = []
 
 
-    # =================================================
     # Extract Detections
-    # =================================================
 
     for output in outputs:
 
@@ -177,9 +165,7 @@ def detect_items(
 
 
 
-    # =================================================
     # Non Maximum Suppression
-    # =================================================
 
     indexes = cv2.dnn.NMSBoxes(
         boxes,

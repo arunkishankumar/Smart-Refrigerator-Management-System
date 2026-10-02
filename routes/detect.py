@@ -18,9 +18,7 @@ from models.detect_v3 import detect_items
 from services.inventory_service import add_item_to_inventory
 
 
-# =====================================================
 # Blueprint
-# =====================================================
 
 detect_bp = Blueprint(
     "detect",
@@ -28,16 +26,12 @@ detect_bp = Blueprint(
 )
 
 
-# =====================================================
 # Latest Detection Cache
-# =====================================================
 
 latest_items = []
 
 
-# =====================================================
 # Product Mapping
-# =====================================================
 
 PRODUCT_MAP = {
     "apple": 201,
@@ -46,9 +40,7 @@ PRODUCT_MAP = {
 }
 
 
-# =====================================================
 # Detect Image
-# =====================================================
 
 @detect_bp.route("/detect", methods=["GET", "POST"])
 def detect():
@@ -104,9 +96,7 @@ def detect():
 
             else:
 
-                # =====================================
                 # YOLO Detection
-                # =====================================
 
                 start = time.time()
 
@@ -133,19 +123,12 @@ def detect():
                 latest_items.extend(detections)
                 print("DETECTIONS FOR INVENTORY:", detections)
 
-                # =====================================
                 # Count Objects
-                # =====================================
 
                 counter = Counter()
 
                 for item in detections:
-
-                    counter[item["name"]] += 1
-                                    # =====================================
-                # Update Inventory
-                # =====================================
-
+                 counter[item["name"]] += 1
                 for item_name, qty in counter.items():
 
                     if item_name not in PRODUCT_MAP:
@@ -172,12 +155,6 @@ def detect():
                     "Quantity=", qty,
                     "Status=", status
                      )
-
-
-                # =====================================
-                # Draw Bounding Boxes
-                # =====================================
-
                 for item in detections:
 
                     x, y, w, h = item["box"]
@@ -225,9 +202,7 @@ def detect():
                     )
 
 
-                # =====================================
                 # Save Detection Result Image
-                # =====================================
 
                 static_result_dir = os.path.join(
 
@@ -264,9 +239,7 @@ def detect():
                 )
 
 
-                # =====================================
                 # Success Message
-                # =====================================
 
                 if detections:
 

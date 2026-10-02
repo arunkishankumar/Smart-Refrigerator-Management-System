@@ -18,9 +18,7 @@ live_bp = Blueprint("live", __name__)
 latest_items = []
 
 
-# =========================================================
 # PRODUCT CONFIGURATION
-# =========================================================
 
 PRODUCT_MAP = {
     "apple": 201,
@@ -35,9 +33,7 @@ SHELF_MAP = {
 }
 
 
-# =========================================================
 # TRACKING CONFIGURATION
-# =========================================================
 
 STABLE_TIME = 1.0
 
@@ -50,31 +46,23 @@ IOU_THRESHOLD = 0.10
 CENTER_DISTANCE_THRESHOLD = 180
 
 
-# =========================================================
 # GLOBAL TRACKING STATE
-# =========================================================
 
 live_tracks = []
 
 next_track_id = 1
 
 
-# =========================================================
 # INVENTORY SESSION STATE
-#
 # IMPORTANT:
 # Once a product is added, it remains "active"
 # until that product disappears from the camera.
-#
 # This is an additional duplicate-protection layer.
-# =========================================================
 
 active_inventory_objects = set()
 
 
-# =========================================================
 # IOU
-# =========================================================
 
 def calculate_iou(box1, box2):
 
@@ -124,9 +112,7 @@ def calculate_iou(box1, box2):
     return intersection / union
 
 
-# =========================================================
 # CENTER DISTANCE
-# =========================================================
 
 def calculate_center_distance(box1, box2):
 
@@ -145,9 +131,7 @@ def calculate_center_distance(box1, box2):
     return (dx * dx + dy * dy) ** 0.5
 
 
-# =========================================================
 # RESET TRACKING
-# =========================================================
 
 def reset_tracking():
 
@@ -164,9 +148,7 @@ def reset_tracking():
     print("LIVE TRACKING RESET")
 
 
-# =========================================================
 # UPDATE ITEMS
-# =========================================================
 
 def update_items(items, userid):
 
@@ -183,9 +165,7 @@ def update_items(items, userid):
     current_time = time.time()
 
 
-    # =====================================================
     # Only valid fruit detections
-    # =====================================================
 
     detections = []
 
@@ -202,9 +182,7 @@ def update_items(items, userid):
             })
 
 
-    # =====================================================
     # MATCH DETECTIONS WITH EXISTING TRACKS
-    # =====================================================
 
     matched_track_ids = set()
     matched_detection_indexes = set()
@@ -258,10 +236,7 @@ def update_items(items, userid):
                     best_score = score
                     best_track = track
 
-
-        # =================================================
-        # EXISTING TRACK FOUND
-        # =================================================
+        # EXISTING TRACK FOUND        #                         =
 
         if best_track:
 
@@ -278,9 +253,7 @@ def update_items(items, userid):
             )
 
 
-    # =====================================================
     # CREATE NEW TRACKS
-    # =====================================================
 
     for detection_index, detection in enumerate(detections):
 
@@ -323,21 +296,17 @@ def update_items(items, userid):
         next_track_id += 1
 
 
-    # =====================================================
     # ADD STABLE OBJECT TO INVENTORY
-    # =====================================================
 
     for track in live_tracks:
 
         name = track["name"]
 
 
-        # -------------------------------------------------
         # CRITICAL DUPLICATE PROTECTION
         #
         # If this product is already active in the camera,
         # NEVER add another quantity.
-        # -------------------------------------------------
 
         if name in active_inventory_objects:
 
@@ -367,9 +336,7 @@ def update_items(items, userid):
         shelf_id = SHELF_MAP[name]
 
 
-        # -------------------------------------------------
         # DATABASE UPDATE
-        # -------------------------------------------------
 
         status = add_item_to_inventory(
 
@@ -395,9 +362,7 @@ def update_items(items, userid):
         )
 
 
-        # -------------------------------------------------
         # SUCCESS
-        # -------------------------------------------------
 
         if status == 0:
 
@@ -418,9 +383,7 @@ def update_items(items, userid):
             )
 
 
-    # =====================================================
     # REMOVE LOST TRACKS
-    # =====================================================
 
     remaining_tracks = []
 
@@ -458,12 +421,9 @@ def update_items(items, userid):
     live_tracks = remaining_tracks
 
 
-    # =====================================================
     # RELEASE DUPLICATE LOCK
-    #
     # Once a product is completely gone from camera,
     # it can be added again when it appears later.
-    # =====================================================
 
     products_to_release = (
         active_inventory_objects -
@@ -483,9 +443,7 @@ def update_items(items, userid):
         )
 
 
-# =========================================================
 # LIVE DETECTION PAGE
-# =========================================================
 
 @live_bp.route("/live_detect")
 def live_detect():
@@ -505,9 +463,7 @@ def live_detect():
     )
 
 
-# =========================================================
 # VIDEO FEED
-# =========================================================
 
 @live_bp.route("/video_feed")
 def video_feed():
@@ -544,9 +500,7 @@ def video_feed():
     )
 
 
-# =========================================================
 # LIVE ITEMS API
-# =========================================================
 
 @live_bp.route("/api/live-items")
 def live_items():

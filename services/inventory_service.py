@@ -5,9 +5,7 @@ from datetime import datetime, timedelta
 from config import Config
 
 
-# =====================================================
 # Add Item To Inventory
-# =====================================================
 
 def add_item_to_inventory(
     userid,
@@ -22,9 +20,7 @@ def add_item_to_inventory(
 
             cur = con.cursor()
 
-            # -----------------------------------------
             # Product Details
-            # -----------------------------------------
 
             cur.execute("""
 
@@ -46,9 +42,7 @@ def add_item_to_inventory(
 
             low, high, expiry = product
 
-            # -----------------------------------------
             # Shelf Details
-            # -----------------------------------------
 
             cur.execute("""
 
@@ -69,16 +63,12 @@ def add_item_to_inventory(
 
             shelf_low, shelf_high = shelf
 
-            # -----------------------------------------
             # Temperature Validation
-            # -----------------------------------------
 
             if low > shelf_high or high < shelf_low:
                 return 2
 
-            # -----------------------------------------
             # Existing Item
-            # -----------------------------------------
 
             cur.execute("""
 
@@ -145,9 +135,7 @@ def add_item_to_inventory(
 
                 ))
 
-            # -----------------------------------------
             # Remove From Shopping List
-            # -----------------------------------------
 
             cur.execute("""
 
@@ -174,9 +162,7 @@ def add_item_to_inventory(
 
         return 1
 
-# =====================================================
 # Remove Item From Inventory
-# =====================================================
 
 def remove_item_from_inventory(
     userid,
@@ -190,9 +176,7 @@ def remove_item_from_inventory(
 
             cur = con.cursor()
 
-            # -----------------------------------------
             # Find Current Inventory Item
-            # -----------------------------------------
 
             cur.execute("""
                 SELECT quantity
@@ -212,16 +196,12 @@ def remove_item_from_inventory(
 
             current_quantity = row[0]
 
-            # -----------------------------------------
             # Check Available Quantity
-            # -----------------------------------------
 
             if quantity > current_quantity:
                 return 2
 
-            # -----------------------------------------
             # Remove Entire Item
-            # -----------------------------------------
 
             if quantity == current_quantity:
 
@@ -234,9 +214,7 @@ def remove_item_from_inventory(
                     productid
                 ))
 
-            # -----------------------------------------
             # Reduce Quantity
-            # -----------------------------------------
 
             else:
 
