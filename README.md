@@ -492,29 +492,48 @@ Planned metrics:
 
 ## 🖼️ Screenshots / Demo
 
-Recommended screenshots for the final repository:
+The following screenshots demonstrate the major features of the Smart Refrigerator Management System.
 
-1. Login page
-2. Dashboard
-3. Inventory page
-4. Live camera detection
-5. Detected object with bounding box and confidence
-6. Automatic inventory update
-7. Shopping list
-8. Refrigerator settings
+### Dashboard
 
-Suggested location:
+![Dashboard](docs/screenshots/dashboard.png)
 
-```text
-docs/screenshots/
-├── login.png
-├── dashboard.png
-├── inventory.png
-├── live-detection.png
-└── shopping-list.png
-```
+### AI Detection
 
----
+![AI Detection](docs/screenshots/ai-detection.png)
+
+### Inventory Management
+
+![Inventory](docs/screenshots/inventory.png)
+
+### Live Camera Detection
+
+The live camera module detects the currently supported fruit classes using YOLOv3 COCO.
+
+#### Apple Detection
+
+![Live Camera - Apple](docs/screenshots/live-camera-apple.png)
+
+#### Orange Detection
+
+![Live Camera - Orange](docs/screenshots/live-camera-orange.png)
+
+#### Banana Detection
+
+![Live Camera - Banana](docs/screenshots/live-camera-banana.png)
+
+### Shopping List
+
+![Shopping List](docs/screenshots/shopping-list.png)
+
+### Quick Actions
+
+![Quick Actions](docs/screenshots/quick-action.png)
+
+### Refrigerator Temperature
+
+![Temperature](docs/screenshots/temperature.png)
+
 
 ## 🔐 Security & Repository Hygiene
 
@@ -560,11 +579,9 @@ ABES Engineering College, Ghaziabad
 
 ## 📄 License
 
-This project is intended for educational, academic, portfolio, and demonstration purposes.
+This project is licensed under the MIT License.
 
-A formal open-source license should be added through a `LICENSE` file before the public release.
-
----
+See the [LICENSE](LICENSE) file for the full license text.
 
 ## ⭐ Acknowledgements
 
