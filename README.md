@@ -161,7 +161,8 @@ Smart-Refrigerator-Management-System/
 │   └── camera.py
 │
 ├── docs/
-│   └── Project Proposal.pdf
+│   ├── Project Proposal.pdf
+│   └── screenshots/
 │
 ├── models/
 │   └── detect_v3.py
@@ -170,19 +171,27 @@ Smart-Refrigerator-Management-System/
 │   ├── api.py
 │   ├── auth.py
 │   ├── detect.py
-│   └── live.py
+│   ├── inventory.py
+│   ├── live.py
+│   ├── settings.py
+│   └── shopping.py
 │
 ├── services/
-│   └── inventory_service.py
+│   ├── detection_service.py
+│   ├── inventory_service.py
+│   └── shopping_service.py
 │
 ├── static/
 ├── templates/
+│
 ├── yolov3/
 │   ├── coco.names
 │   ├── yolov3.cfg
-│   └── yolov3.weights
+│   └── yolov3.weights   # Download separately; not included in Git
 │
+├── .gitattributes
 ├── .gitignore
+├── LICENSE
 ├── README.md
 ├── YOLO_MODEL_SETUP.txt
 ├── app.py
@@ -194,7 +203,6 @@ Smart-Refrigerator-Management-System/
 ├── test_api.py
 ├── utils.py
 └── vrbs.py
-```
 
 > Local databases, generated files, model weights, and runtime files should be excluded from Git through `.gitignore` where appropriate.
 
@@ -242,7 +250,7 @@ Place the required model files inside:
 yolov3/
 ├── coco.names
 ├── yolov3.cfg
-└── yolov3.weights
+└── yolov3.weights   # Download separately; not included in Git
 ```
 
 The application currently processes only these supported COCO classes:
@@ -554,13 +562,9 @@ For production-style deployment, use environment variables for secrets and confi
 
 ## 📌 Project Status
 
-**Current stage:** Development / Demonstration Finalization
+The repository has completed its security and public-release audit. The project is ready for public GitHub release, while formal AI evaluation and final project-wide testing remain planned future work.
 
-The main Live Camera → Inventory workflow has been functionally tested for the supported fruit classes.
-
-The next development stage is formal AI/object-detection evaluation using a project-specific test dataset and ground-truth annotations, followed by final project-wide testing.
-
-After final testing and repository verification, the project can be prepared for public GitHub release and portfolio/resume presentation.
+The current implementation has been functionally tested for Live Camera → Inventory workflows using YOLOv3 COCO with supported classes including apple, orange, and banana.
 
 ---
 
