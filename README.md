@@ -5,6 +5,7 @@ An AI-powered smart refrigerator management system designed to automate food inv
 The system detects selected food items through a camera, tracks detected objects to prevent duplicate counting, and automatically updates refrigerator inventory.
 
 > **Final-Year B.Tech Computer Science Engineering Project**
+> **Project Period:** November 2025 – May 2026
 
 ---
 
@@ -213,7 +214,7 @@ Smart-Refrigerator-Management-System/
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/arunkishan2205/Smart-Refrigerator-Management-System.git
+git clone https://github.com/arunkishankumar/Smart-Refrigerator-Management-System.git
 cd Smart-Refrigerator-Management-System
 ```
 
@@ -522,10 +523,6 @@ The live camera module detects the currently supported fruit classes using YOLOv
 
 ![Live Camera - Apple](docs/screenshots/live-camera-apple.png)
 
-#### Orange Detection
-
-![Live Camera - Orange](docs/screenshots/live-camera-orange.png)
-
 #### Banana Detection
 
 ![Live Camera - Banana](docs/screenshots/live-camera-banana.png)
@@ -562,7 +559,7 @@ For production-style deployment, use environment variables for secrets and confi
 
 ## 📌 Project Status
 
-The repository has completed its security and public-release audit. The project is ready for public GitHub release, while formal AI evaluation and final project-wide testing remain planned future work.
+The repository is publicly available. The current implementation is intended for development and demonstration. Formal AI evaluation and final project-wide testing remain future improvements.
 
 The current implementation has been functionally tested for Live Camera → Inventory workflows using YOLOv3 COCO with supported classes including apple, orange, and banana.
 
@@ -576,8 +573,8 @@ B.Tech Computer Science Engineering
 
 ABES Engineering College, Ghaziabad
 
-- GitHub: https://github.com/arunkishan2205
-- LinkedIn: https://www.linkedin.com/in/arun-kishan-527a56263
+- GitHub: https://github.com/arunkishankumar
+- LinkedIn: https://www.linkedin.com/in/arun-kumar-527a56263
 
 ---
 
