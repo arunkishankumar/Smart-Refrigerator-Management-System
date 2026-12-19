@@ -1,11 +1,13 @@
-# 🧊 AI Powered Smart Refrigerator Management System
+# 🧊 AI-Powered Smart Refrigerator Management System
 
 An AI-powered smart refrigerator management system designed to automate food inventory management using **YOLOv3, OpenCV, Flask, SQLite, and Computer Vision**.
 
 The system detects selected food items through a camera, tracks detected objects to prevent duplicate counting, and automatically updates refrigerator inventory.
 
 > **Final-Year B.Tech Computer Science Engineering Project**
-> **Project Period:** November 2025 – May 2026**
+>
+> 
+> **Project Period: November 2025 – May 2026**
 
 ---
 
