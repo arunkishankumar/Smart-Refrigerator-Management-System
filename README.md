@@ -5,7 +5,7 @@ An AI-powered smart refrigerator management system designed to automate food inv
 The system detects selected food items through a camera, tracks detected objects to prevent duplicate counting, and automatically updates refrigerator inventory.
 
 > **Final-Year B.Tech Computer Science Engineering Project**
-> **Project Period:** November 2025 – May 2026
+> **Project Period:** November 2025 – May 2026**
 
 ---
 
@@ -567,14 +567,15 @@ The current implementation has been functionally tested for Live Camera → Inve
 
 ## 👨‍💻 Author
 
-**Arun Kumar**
+**Arun Kishan**
+(Official Name: Arun Kumar)
 
 B.Tech Computer Science Engineering
 
 ABES Engineering College, Ghaziabad
 
 - GitHub: https://github.com/arunkishankumar
-- LinkedIn: https://www.linkedin.com/in/arun-kumar-527a56263
+- LinkedIn: https://www.linkedin.com/in/arun-kishan-527a56263/
 
 ---
 
